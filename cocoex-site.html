@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>cocoex — compounds co-exist</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Serif+Text:ital@0;1&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --black:   #0d0d0d;
+  --white:   #f5f2ed;
+  --ares:    #bf3829;
+  --solis:   #cf6010;
+  --thunor:  #b88a08;
+  --rabu:    #268a52;
+  --lunes:   #2370a0;
+  --dosei:   #3a3a9e;
+  --shukra:  #7b3596;
+  --serif: 'DM Serif Display', Georgia, serif;
+  --seriftext: 'DM Serif Text', Georgia, serif;
+  --mono: 'Space Mono', monospace;
+  --rule: 1.5px solid #0d0d0d;
+}
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { background: var(--white); color: var(--black); font-family: var(--seriftext); overflow-x: hidden; }
+a { color: inherit; text-decoration: none; }
+
+/* ANNOUNCE */
+.announce { background: var(--ares); color: var(--white); font-family: var(--mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; padding: 10px 24px; display: flex; align-items: center; justify-content: center; gap: 32px; position: relative; }
+.announce a { color: var(--white); text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+.announce-close { position: absolute; right: 20px; background: none; border: none; color: var(--white); font-family: var(--mono); font-size: 16px; cursor: pointer; opacity: 0.7; line-height: 1; }
+.announce-close:hover { opacity: 1; }
+
+/* NAV */
+nav { border-bottom: var(--rule); display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 0 32px; height: 56px; position: sticky; top: 0; background: var(--white); z-index: 100; }
+.nav-left { display: flex; gap: 28px; }
+.nav-right { display: flex; justify-content: flex-end; }
+.nav-wordmark { font-family: var(--serif); font-size: 18px; letter-spacing: 0.04em; text-align: center; }
+nav a { font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em; text-transform: lowercase; color: var(--black); opacity: 0.5; transition: opacity 0.2s; }
+nav a:hover { opacity: 1; }
+.nav-now { background: var(--black); color: var(--white) !important; opacity: 1 !important; padding: 7px 16px; transition: background 0.2s !important; }
+.nav-now:hover { background: var(--ares) !important; }
+
+/* HERO */
+.hero { border-bottom: var(--rule); display: grid; grid-template-columns: 1fr 1fr; min-height: 90vh; }
+.hero-left { border-right: var(--rule); display: flex; flex-direction: column; justify-content: space-between; padding: 48px; }
+.hero-eyebrow { font-family: var(--mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.35; }
+.hero-quote { font-family: var(--seriftext); font-size: clamp(17px, 2vw, 24px); font-style: italic; line-height: 1.6; max-width: 460px; }
+.w-art    { border-bottom: 2px solid var(--ares);  padding-bottom: 1px; font-style: normal; }
+.w-impact { border-bottom: 2px solid var(--lunes); padding-bottom: 1px; font-style: normal; }
+.w-comm   { border-bottom: 2px solid var(--rabu);  padding-bottom: 1px; font-style: normal; }
+.hero-meta { font-family: var(--mono); font-size: 10px; letter-spacing: 0.1em; opacity: 0.3; text-transform: uppercase; }
+.hero-right { display: flex; flex-direction: column; justify-content: center; padding: 48px 56px; position: relative; overflow: hidden; }
+.hero-title { font-family: var(--serif); font-size: clamp(60px, 8.5vw, 124px); line-height: 0.88; letter-spacing: -0.02em; position: relative; z-index: 2; }
+.hero-title .hyphen { color: var(--dosei); }
+.hero-orbit { position: absolute; right: -80px; bottom: -80px; width: 360px; height: 360px; border-radius: 50%; border: 1px solid rgba(0,0,0,0.07); z-index: 1; }
+.hero-orbit::before { content: ''; position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); width: 55%; height: 55%; border-radius: 50%; border: 1px solid rgba(0,0,0,0.05); }
+.hero-planet { position: absolute; right: 90px; bottom: 90px; width: 40px; height: 40px; border-radius: 50%; background: var(--black); z-index: 2; }
+
+/* SHARED */
+.section-label { font-family: var(--mono); font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; opacity: 0.4; margin-bottom: 6px; }
+
+/* MISSION */
+.mission { background: var(--black); color: var(--white); border-bottom: var(--rule); display: grid; grid-template-columns: 160px 1fr; }
+.mission-label-col { border-right: 1.5px solid rgba(255,255,255,0.1); padding: 56px 40px; display: flex; flex-direction: column; justify-content: space-between; }
+.mission-label-col .section-label { color: var(--white); opacity: 0.3; }
+.mission-wordmark-lg { font-family: var(--serif); font-size: clamp(36px, 5vw, 72px); line-height: 0.9; writing-mode: vertical-rl; text-orientation: mixed; transform: rotate(180deg); color: rgba(255,255,255,0.05); user-select: none; }
+.mission-body { padding: 56px 64px 56px 52px; display: flex; flex-direction: column; justify-content: center; gap: 28px; }
+.mission-body p { font-family: var(--seriftext); font-size: clamp(16px, 1.6vw, 20px); line-height: 1.7; color: rgba(245,242,237,0.82); }
+.mission-body p strong { color: var(--white); font-family: var(--serif); font-weight: normal; font-size: 1.05em; }
+.mission-body p em { font-style: italic; color: rgba(245,242,237,0.55); }
+.mission-manifesto { font-family: var(--serif); font-size: clamp(19px, 2.2vw, 28px); line-height: 1.4; color: var(--white); border-top: 1px solid rgba(255,255,255,0.12); padding-top: 28px; }
+
+/* MUSE */
+.muse { border-bottom: var(--rule); }
+.muse-header { display: grid; grid-template-columns: 1fr 1fr; border-bottom: var(--rule); }
+.muse-header-left { border-right: var(--rule); padding: 48px; }
+.muse-header-right { padding: 48px; display: flex; flex-direction: column; justify-content: flex-end; }
+.muse-headline { font-family: var(--serif); font-size: clamp(26px, 3.2vw, 46px); line-height: 1.1; letter-spacing: -0.01em; }
+.muse-subhead { font-family: var(--seriftext); font-style: italic; font-size: clamp(14px, 1.3vw, 17px); line-height: 1.65; opacity: 0.6; margin-top: 14px; }
+.muse-desc { font-family: var(--seriftext); font-size: clamp(13px, 1.2vw, 16px); line-height: 1.72; opacity: 0.75; }
+.muse-obs-link { display: inline-flex; align-items: center; gap: 6px; font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; margin-top: 24px; border-bottom: 1px solid var(--shukra); color: var(--shukra); padding-bottom: 2px; transition: opacity 0.2s; }
+.muse-obs-link:hover { opacity: 0.6; }
+.muse-circles { display: grid; grid-template-columns: repeat(7, 1fr); }
+.muse-circle-cell { border-right: var(--rule); padding: 32px 16px 28px; display: flex; flex-direction: column; align-items: center; gap: 12px; transition: background 0.25s; }
+.muse-circle-cell:last-child { border-right: none; }
+.muse-circle-cell:hover { background: rgba(0,0,0,0.03); }
+.muse-dot { width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 18px; color: var(--white); transition: transform 0.3s; }
+.muse-circle-cell:hover .muse-dot { transform: scale(1.12); }
+.muse-name { font-family: var(--serif); font-size: 13px; text-align: center; }
+.muse-cause { font-family: var(--mono); font-size: 9px; letter-spacing: 0.09em; text-transform: uppercase; text-align: center; opacity: 0.45; line-height: 1.4; }
+
+/* COMET */
+.comet { border-bottom: var(--rule); }
+.comet-intro { display: grid; grid-template-columns: 160px 1fr; border-bottom: var(--rule); }
+.comet-intro-label { border-right: var(--rule); padding: 40px; display: flex; flex-direction: column; justify-content: space-between; }
+.comet-glyph { font-size: 44px; line-height: 1; user-select: none; }
+.comet-intro-text { padding: 40px 56px; }
+.comet-intro-text p { font-family: var(--seriftext); font-size: clamp(15px, 1.4vw, 18px); line-height: 1.7; max-width: 680px; opacity: 0.78; }
+.comet-intro-text strong { font-family: var(--serif); font-weight: normal; font-size: 1.05em; }
+.comet-toggle-wrap { display: flex; justify-content: center; padding: 32px; border-bottom: var(--rule); }
+.comet-pill { position: relative; display: inline-flex; background: rgba(0,0,0,0.06); border-radius: 100px; padding: 4px; }
+.pill-opt { position: relative; z-index: 2; font-family: var(--mono); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; padding: 10px 32px; border: none; background: none; cursor: pointer; color: var(--black); opacity: 0.45; transition: opacity 0.3s; border-radius: 100px; }
+.pill-slider { position: absolute; top: 4px; left: 4px; height: calc(100% - 8px); width: calc(50% - 4px); background: var(--black); border-radius: 100px; transition: transform 0.35s cubic-bezier(0.4,0,0.2,1); z-index: 1; }
+.pill-slider.right { transform: translateX(100%); }
+.pill-opt.active { opacity: 1; color: var(--white); }
+.comet-panel { display: none; grid-template-columns: 1fr 1fr; }
+.comet-panel.active { display: grid; }
+.comet-panel-desc { border-right: var(--rule); padding: 56px; display: flex; flex-direction: column; justify-content: space-between; }
+.comet-panel-subtitle { font-family: var(--mono); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.35; margin-bottom: 8px; }
+.comet-panel-title { font-family: var(--serif); font-size: clamp(36px, 4.5vw, 60px); line-height: 0.92; letter-spacing: -0.02em; margin-bottom: 28px; }
+.comet-panel-body { font-family: var(--seriftext); font-size: clamp(14px, 1.2vw, 16px); line-height: 1.72; opacity: 0.72; max-width: 380px; }
+.comet-cta { display: inline-flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; border-bottom: 1px solid var(--black); padding-bottom: 2px; transition: opacity 0.2s; }
+.comet-cta:hover { opacity: 0.45; }
+.comet-steps { padding: 56px 48px; }
+.step-row { display: grid; grid-template-columns: 32px 1fr; gap: 0 18px; padding: 18px 0; border-bottom: 1px solid rgba(0,0,0,0.08); align-items: start; }
+.step-row:first-child { border-top: 1px solid rgba(0,0,0,0.08); }
+.step-row.step-addon { background: rgba(0,0,0,0.025); padding-left: 12px; padding-right: 12px; margin: 0 -12px; transition: all 0.35s ease; }
+.comet-panel[data-method="horizon"] .step-addon { border-left: 3px solid var(--dosei); }
+.step-num { font-family: var(--mono); font-size: 11px; opacity: 0.28; padding-top: 2px; }
+.step-title { font-family: var(--serif); font-size: 17px; margin-bottom: 4px; }
+.step-body { font-family: var(--seriftext); font-size: 13px; line-height: 1.6; opacity: 0.6; }
+.step-addon-badge { display: inline-block; font-family: var(--mono); font-size: 9px; letter-spacing: 0.1em; text-transform: uppercase; background: var(--dosei); color: var(--white); padding: 2px 7px; border-radius: 2px; margin-bottom: 6px; opacity: 0; transform: translateY(4px); transition: all 0.35s ease 0.1s; }
+.comet-panel[data-method="horizon"] .step-addon .step-addon-badge { opacity: 1; transform: translateY(0); }
+
+/* STARDUST */
+.stardust { background: var(--black); color: var(--white); border-bottom: var(--rule); }
+.stardust-header { display: grid; grid-template-columns: 160px 1fr; border-bottom: 1.5px solid rgba(255,255,255,0.1); padding: 40px 48px; gap: 40px; align-items: end; }
+.stardust-header .section-label { color: var(--white); opacity: 0.28; }
+.stardust-headline { font-family: var(--serif); font-size: clamp(28px, 3.5vw, 50px); line-height: 1; letter-spacing: -0.02em; font-style: italic; }
+.campaign { display: grid; grid-template-columns: 72px 1fr auto; gap: 0 36px; align-items: center; padding: 28px 48px; border-bottom: 1.5px solid rgba(255,255,255,0.07); transition: background 0.2s; }
+.campaign:hover { background: rgba(255,255,255,0.03); }
+.campaign-num { font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em; opacity: 0.25; text-transform: uppercase; }
+.campaign-status { display: inline-block; font-family: var(--mono); font-size: 9px; letter-spacing: 0.12em; text-transform: uppercase; padding: 3px 8px; border-radius: 2px; margin-bottom: 8px; }
+.status-active { background: var(--rabu); color: var(--white); }
+.status-open { background: var(--ares); color: var(--white); }
+.status-archive { background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.4); }
+.campaign-name { font-family: var(--serif); font-size: clamp(20px, 2vw, 28px); line-height: 1.1; margin-bottom: 5px; }
+.campaign-sub { font-family: var(--seriftext); font-style: italic; font-size: 13px; opacity: 0.45; margin-bottom: 8px; line-height: 1.5; }
+.campaign-ngo { font-family: var(--mono); font-size: 10px; letter-spacing: 0.07em; opacity: 0.4; text-transform: uppercase; }
+.campaign-muse-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+.muse-tag { display: inline-flex; align-items: center; gap: 5px; font-family: var(--mono); font-size: 9px; letter-spacing: 0.07em; text-transform: uppercase; padding: 3px 8px; border-radius: 2px; border: 1px solid currentColor; opacity: 0.65; }
+.campaign-link { font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--white); opacity: 0.3; white-space: nowrap; transition: opacity 0.2s; }
+.campaign:hover .campaign-link { opacity: 1; }
+
+/* HORIZON */
+.horizon { border-bottom: var(--rule); }
+.horizon-header { display: grid; grid-template-columns: 1fr 1fr; border-bottom: var(--rule); }
+.horizon-header-left { border-right: var(--rule); padding: 48px; }
+.horizon-header-right { padding: 48px; }
+.horizon-headline { font-family: var(--serif); font-size: clamp(26px, 3.2vw, 46px); line-height: 1.05; letter-spacing: -0.02em; font-style: italic; }
+.horizon-question { font-family: var(--seriftext); font-size: clamp(15px, 1.4vw, 18px); font-style: italic; line-height: 1.65; opacity: 0.65; margin-bottom: 18px; }
+.horizon-body { font-family: var(--seriftext); font-size: clamp(13px, 1.2vw, 15px); line-height: 1.72; opacity: 0.62; }
+.horizon-proof { display: grid; grid-template-columns: repeat(3, 1fr); }
+.proof-cell { border-right: var(--rule); padding: 40px; }
+.proof-cell:last-child { border-right: none; }
+.proof-cell-label { font-family: var(--mono); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.32; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+.proof-cell-label::before { content: ''; display: block; width: 18px; height: 1.5px; background: var(--solis); }
+.proof-cell-title { font-family: var(--serif); font-size: 19px; margin-bottom: 10px; line-height: 1.2; }
+.proof-cell-body { font-family: var(--seriftext); font-size: 13px; line-height: 1.65; opacity: 0.62; }
+.horizon-footnote { border-top: var(--rule); padding: 22px 40px; font-family: var(--mono); font-size: 9.5px; letter-spacing: 0.07em; opacity: 0.32; line-height: 1.65; }
+
+/* NOW */
+.now { background: var(--black); color: var(--white); border-bottom: var(--rule); padding: 56px 48px; display: grid; grid-template-columns: 1fr auto; gap: 40px; align-items: center; }
+.now .section-label { color: var(--white); opacity: 0.28; }
+.now-headline { font-family: var(--serif); font-size: clamp(28px, 3.5vw, 48px); line-height: 1.05; margin-bottom: 12px; font-style: italic; }
+.now-deadline { font-family: var(--seriftext); font-size: clamp(14px, 1.3vw, 17px); opacity: 0.65; line-height: 1.6; }
+.now-deadline strong { color: var(--ares); font-family: var(--serif); font-size: 1.1em; font-weight: normal; }
+.now-cta { display: inline-flex; align-items: center; gap: 10px; font-family: var(--mono); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; background: var(--ares); color: var(--white); padding: 18px 28px; white-space: nowrap; transition: opacity 0.2s; }
+.now-cta:hover { opacity: 0.8; }
+
+/* FOOTER */
+footer { border-top: var(--rule); }
+.footer-rainbow { height: 4px; background: linear-gradient(to right, var(--ares) 0%, var(--ares) 14.28%, var(--solis) 14.28%, var(--solis) 28.56%, var(--thunor) 28.56%, var(--thunor) 42.84%, var(--rabu) 42.84%, var(--rabu) 57.12%, var(--lunes) 57.12%, var(--lunes) 71.4%, var(--dosei) 71.4%, var(--dosei) 85.68%, var(--shukra) 85.68%, var(--shukra) 100%); }
+.footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; }
+.footer-cell { border-right: var(--rule); padding: 40px; }
+.footer-cell:last-child { border-right: none; }
+.footer-wordmark { font-family: var(--serif); font-size: 30px; line-height: 1; margin-bottom: 14px; }
+.footer-tagline { font-family: var(--seriftext); font-style: italic; font-size: 13px; opacity: 0.48; line-height: 1.55; margin-bottom: 18px; }
+.footer-legal { font-family: var(--mono); font-size: 9px; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.28; line-height: 1.7; }
+.footer-col-label { font-family: var(--mono); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.32; margin-bottom: 16px; }
+.footer-links { display: flex; flex-direction: column; gap: 10px; }
+.footer-links a { font-family: var(--seriftext); font-size: 14px; opacity: 0.6; transition: opacity 0.2s; }
+.footer-links a:hover { opacity: 1; }
+.footer-contact-note { font-family: var(--seriftext); font-size: 13px; opacity: 0.55; line-height: 1.55; margin-bottom: 12px; font-style: italic; }
+.footer-email { font-family: var(--mono); font-size: 12px; letter-spacing: 0.06em; opacity: 0.55; transition: opacity 0.2s; display: block; }
+.footer-email:hover { opacity: 1; }
+</style>
+</head>
+<body>
+
+<!-- ANNOUNCE BAR -->
+<div class="announce" id="announce">
+  <span>Artists Open Call — Stardust002 — Vinili Vinelli Festival</span>
+  <a href="#now">Apply now — closes 31 March 2026 →</a>
+  <button class="announce-close" onclick="document.getElementById('announce').style.display='none'">×</button>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-left">
+    <a href="#stardust">stardust</a>
+    <a href="#horizon">horizon</a>
+    <a href="#muse">muse</a>
+  </div>
+  <a href="#hero" class="nav-wordmark">cocoex</a>
+  <div class="nav-right">
+    <a href="#now" class="nav-now">now →</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow">Berlin · Social Impact Lab · Est. 2022</div>
+    <div class="hero-quote">"Unleashing the compounds of existence through <span class="w-art">ART</span>, <span class="w-impact">IMPACT</span>, and <span class="w-comm">COMMUNITY</span>."</div>
+    <div class="hero-meta">cocoex · compounds co-exist</div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-title">COM<span class="hyphen">-</span><br>POUNDS<br>CO<span class="hyphen">-</span><br>EXIST</div>
+    <div class="hero-orbit"></div>
+    <div class="hero-planet"></div>
+  </div>
+</section>
+
+<!-- MISSION -->
+<section class="mission" id="mission">
+  <div class="mission-label-col">
+    <div class="section-label">Mission</div>
+    <div class="mission-wordmark-lg">cocoex</div>
+  </div>
+  <div class="mission-body">
+    <p>cocoex is a transdisciplinary social impact lab that uses <strong>art</strong>, <strong>participation</strong>, and <strong>technology</strong> to generate real environmental and social change. We bring <em>artists</em>, <em>creators</em> and <em>collectors</em> together — cultivating a <strong>community</strong> built on shared purpose, where <strong>art</strong> and <strong>impact</strong> are inseparable.</p>
+    <div class="mission-manifesto">
+      We are a non-profit. We build the infrastructure, hold the space, and set the conditions for something larger than ourselves.<br><br>
+      The creation belongs to the artists.<br>
+      The impact belongs to the world.
+    </div>
+  </div>
+</section>
+
+<!-- MUSE -->
+<section class="muse" id="muse">
+  <div class="muse-header">
+    <div class="muse-header-left">
+      <div class="section-label">Muse</div>
+      <h2 class="muse-headline">Muse explores the complexity of nature and life</h2>
+      <p class="muse-subhead">identifying 7 global challenges where collective efforts can reach positive systemic change.</p>
+    </div>
+    <div class="muse-header-right">
+      <p class="muse-desc">The seven Muses are cocoex's guiding framework — each one aligned with a global cause, from reforestation and clean water to human rights and biodiversity. Together they form a single constellation of orientations that runs through every campaign, every Future Lab, every act of collective creativity within the cocoex ecosystem.</p>
+      <p class="muse-desc" style="margin-top:14px;font-style:italic;opacity:0.5;">Each Muse has its own community, its own DAO, and its own body of art growing around it.</p>
+      <a href="#" class="muse-obs-link">Explore the Muse Observatory →</a>
+    </div>
+  </div>
+  <div class="muse-circles">
+    <div class="muse-circle-cell">
+      <div class="muse-dot" style="background:var(--ares)">✕</div>
+      <div class="muse-name">Ares</div>
+      <div class="muse-cause">Reforestation</div>
+    </div>
+    <div class="muse-circle-cell">
+      <div class="muse-dot" style="background:var(--solis)">◉</div>
+      <div class="muse-name">Solis</div>
+      <div class="muse-cause">Well-being</div>
+    </div>
+    <div class="muse-circle-cell">
+      <div class="muse-dot" style="background:var(--thunor)">↯</div>
+      <div class="muse-name">Thunor</div>
+      <div class="muse-cause">Renewable Energy</div>
+    </div>
+    <div class="muse-circle-cell">
+      <div class="muse-dot" style="background:var(--rabu)">♁</div>
+      <div class="muse-name">Rabu</div>
+      <div class="muse-cause">Human Rights</div>
+    </div>
+    <div class="muse-circle-cell">
+      <div class="muse-dot" style="background:var(--lunes)">〈</div>
+      <div class="muse-name">Lunes</div>
+      <div class="muse-cause">Water</div>
+    </div>
+    <div class="muse-circle-cell">
+      <div class="muse-dot" style="background:var(--dosei)">7</div>
+      <div class="muse-name">Dosei</div>
+      <div class="muse-cause">Zero Hunger</div>
+    </div>
+    <div class="muse-circle-cell">
+      <div class="muse-dot" style="background:var(--shukra)">♀</div>
+      <div class="muse-name">Shukra</div>
+      <div class="muse-cause">Bio-diversity</div>
+    </div>
+  </div>
+</section>
+
+<!-- COMET COLLAB -->
+<section class="comet" id="comet">
+  <div class="comet-intro">
+    <div class="comet-intro-label">
+      <div class="section-label">Comet Collab</div>
+      <div class="comet-glyph">☄</div>
+    </div>
+    <div class="comet-intro-text">
+      <p>Comet Collab is the ecosystem — where artists, collectors, activists, and communities converge through <strong>Stardust</strong> and <strong>Horizon</strong>, guided by <strong>Muse</strong>, in a continuous loop of creation and impact.</p>
+    </div>
+  </div>
+  <div class="comet-toggle-wrap">
+    <div class="comet-pill">
+      <button class="pill-opt active" onclick="switchTab('stardust')" id="tab-stardust">I · Stardust</button>
+      <button class="pill-opt" onclick="switchTab('horizon')" id="tab-horizon">II · Horizon</button>
+      <div class="pill-slider" id="pillSlider"></div>
+    </div>
+  </div>
+  <div class="comet-panels">
+    <!-- Stardust Panel -->
+    <div class="comet-panel active" data-method="stardust" id="panel-stardust">
+      <div class="comet-panel-desc">
+        <div>
+          <div class="comet-panel-subtitle">comet collab I</div>
+          <div class="comet-panel-title">Star-<br>dust</div>
+          <p class="comet-panel-body">Artists select a cause, create a work, and launch a fundraising campaign through its sale — funds split between artist and NGO, facilitated by cocoex. The art is the vehicle. The impact is the destination.</p>
+        </div>
+        <a href="#stardust" class="comet-cta">View campaigns →</a>
+      </div>
+      <div class="comet-steps">
+        <div class="step-row">
+          <div class="step-num">01</div>
+          <div class="step-content"><div class="step-title">Choose</div><div class="step-body">Select a social cause aligned with one of the seven Muses</div></div>
+        </div>
+        <div class="step-row">
+          <div class="step-num">02</div>
+          <div class="step-content"><div class="step-title">Create</div><div class="step-body">Transform it into art — any form, any medium</div></div>
+        </div>
+        <div class="step-row">
+          <div class="step-num">03</div>
+          <div class="step-content"><div class="step-title">Raise</div><div class="step-body">Launch the fundraising campaign through sales and events</div></div>
+        </div>
+        <div class="step-row">
+          <div class="step-num">04</div>
+          <div class="step-content"><div class="step-title">Impact</div><div class="step-body">Funds reach the NGO. cocoex does not profit.</div></div>
+        </div>
+      </div>
+    </div>
+    <!-- Horizon Panel -->
+    <div class="comet-panel" data-method="horizon" id="panel-horizon">
+      <div class="comet-panel-desc">
+        <div>
+          <div class="comet-panel-subtitle">comet collab II</div>
+          <div class="comet-panel-title">Hori-<br>zon</div>
+          <p class="comet-panel-body">A Future Lab where communities collectively define a cause, choose their partner organisation, and transform their shared vision into art — and the funds it raises into real-world change.</p>
+        </div>
+        <a href="#horizon" class="comet-cta">View Future Labs →</a>
+      </div>
+      <div class="comet-steps">
+        <div class="step-row">
+          <div class="step-num">01</div>
+          <div class="step-content"><div class="step-title">Choose</div><div class="step-body">Select a social cause aligned with one of the seven Muses</div></div>
+        </div>
+        <div class="step-row step-addon">
+          <div class="step-num">02</div>
+          <div class="step-content">
+            <div class="step-addon-badge">+ Horizon</div>
+            <div class="step-title">Future Lab</div>
+            <div class="step-body">A participatory process where the community explores the challenge and votes on the partner organisation</div>
+          </div>
+        </div>
+        <div class="step-row">
+          <div class="step-num">03</div>
+          <div class="step-content"><div class="step-title">Create</div><div class="step-body">Transform it into art — any form, any medium</div></div>
+        </div>
+        <div class="step-row">
+          <div class="step-num">04</div>
+          <div class="step-content"><div class="step-title">Raise</div><div class="step-body">Launch the fundraising campaign through sales and events</div></div>
+        </div>
+        <div class="step-row">
+          <div class="step-num">05</div>
+          <div class="step-content"><div class="step-title">Impact</div><div class="step-body">Funds reach the chosen organisation. cocoex does not profit.</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STARDUST -->
+<section class="stardust" id="stardust">
+  <div class="stardust-header">
+    <div><div class="section-label" style="color:white;opacity:0.28;">Stardust</div></div>
+    <h2 class="stardust-headline">Where <em>art</em> meets cause.</h2>
+  </div>
+  <div class="campaign">
+    <div class="campaign-num">003</div>
+    <div>
+      <div class="campaign-status status-active">Active</div>
+      <div class="campaign-name">La Luna 007</div>
+      <div class="campaign-sub">Silat Beksi × Wex Records × La Luna · Silent Rixdorf, Berlin · August 2026</div>
+      <div class="campaign-ngo">Repair Together — rebuilding communities in war-affected Ukraine</div>
+      <div class="campaign-muse-tags"><span class="muse-tag" style="color:var(--shukra)">♀ Shukra · Bio-diversity</span></div>
+    </div>
+    <a href="#" class="campaign-link">View →</a>
+  </div>
+  <div class="campaign">
+    <div class="campaign-num">002</div>
+    <div>
+      <div class="campaign-status status-open">Open Call</div>
+      <div class="campaign-name">Practicing the Futures</div>
+      <div class="campaign-sub">Vinili e Vinelli Festival · Italy · July 7–19, 2026</div>
+      <div class="campaign-ngo">Terra Nuda — art and culture in rural communities</div>
+      <div class="campaign-muse-tags">
+        <span class="muse-tag" style="color:var(--ares)">✕ Ares · Reforestation</span>
+        <span class="muse-tag" style="color:var(--solis)">◉ Solis · Well-being</span>
+      </div>
+    </div>
+    <a href="#now" class="campaign-link">Apply →</a>
+  </div>
+  <div class="campaign">
+    <div class="campaign-num">001</div>
+    <div>
+      <div class="campaign-status status-archive">Archive</div>
+      <div class="campaign-name">Cantine Volpi</div>
+      <div class="campaign-sub">Limited wine release · first proof of concept</div>
+      <div class="campaign-ngo">Art embedded in product to generate charitable funds</div>
+      <div class="campaign-muse-tags">
+        <span class="muse-tag" style="color:var(--ares)">✕ Ares · Reforestation</span>
+        <span class="muse-tag" style="color:var(--solis)">◉ Solis · Well-being</span>
+      </div>
+    </div>
+    <span class="campaign-link" style="opacity:0.18;cursor:default;">Archive</span>
+  </div>
+</section>
+
+<!-- HORIZON -->
+<section class="horizon" id="horizon">
+  <div class="horizon-header">
+    <div class="horizon-header-left">
+      <div class="section-label">Horizon · Future Lab</div>
+      <h2 class="horizon-headline">Communities designing their own <em>futures.</em></h2>
+    </div>
+    <div class="horizon-header-right">
+      <p class="horizon-question">What if the people most affected by a challenge were also the ones designing its solution?</p>
+      <p class="horizon-body">A Future Lab — inspired by Robert Jungk's Zukunftswerkstatt — where communities move from Critique to Realisation, transforming shared vision into art and the funds it raises into real-world change.</p>
+    </div>
+  </div>
+  <div class="horizon-proof">
+    <div class="proof-cell">
+      <div class="proof-cell-label">The event</div>
+      <div class="proof-cell-title">Future Lab, Carezzano · 2024</div>
+      <p class="proof-cell-body">Held during Vinili e Vinelli, September 2024. Communities co-created four visions for the future of sustainable local tourism in the Colli Tortonesi.</p>
+    </div>
+    <div class="proof-cell">
+      <div class="proof-cell-label">The outcome</div>
+      <div class="proof-cell-title">A community's choice</div>
+      <p class="proof-cell-body">Participants chose Slow Food Terre Derthona to carry the community's vision forward — strengthening the territory and its agricultural culture.</p>
+    </div>
+    <div class="proof-cell">
+      <div class="proof-cell-label">The conclusion</div>
+      <div class="proof-cell-title">Art as closure · September 2025</div>
+      <p class="proof-cell-body">Works exhibited and sold for charity at the same location where the Future Lab began. The circle closed.</p>
+    </div>
+  </div>
+  <div class="horizon-footnote">
+    * Inspired by Robert Jungk's Zukunftswerkstatt — a participatory futures methodology developed as a democratic counterweight to top-down planning. Structural partner: Robert Jungk Bibliothek (JBZ).
+  </div>
+</section>
+
+<!-- NOW -->
+<section class="now" id="now">
+  <div>
+    <div class="section-label">Now</div>
+    <div class="now-headline">What is happening now.</div>
+    <p class="now-deadline">Stardust002 open call closes — <strong>31 March 2026</strong></p>
+  </div>
+  <a href="https://cocoex.xyz/stardust002" class="now-cta">Apply now →</a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-rainbow"></div>
+  <div class="footer-grid">
+    <div class="footer-cell">
+      <div class="footer-wordmark">cocoex</div>
+      <p class="footer-tagline">A transdisciplinary social impact lab.<br>Berlin · Verein in constitution.</p>
+      <div class="footer-legal">© 2026 cocoex<br>Built on LUKSO</div>
+    </div>
+    <div class="footer-cell">
+      <div class="footer-col-label">Partners</div>
+      <div class="footer-links">
+        <a href="#">Robert Jungk Bibliothek →</a>
+        <a href="#">LUKSO →</a>
+      </div>
+    </div>
+    <div class="footer-cell">
+      <div class="footer-col-label">Community</div>
+      <div class="footer-links">
+        <a href="#">Telegram →</a>
+        <a href="#">Instagram →</a>
+        <a href="#">Muse Observatory →</a>
+      </div>
+    </div>
+    <div class="footer-cell">
+      <div class="footer-col-label">Contact</div>
+      <p class="footer-contact-note">For collaborations, partnerships, and artist applications.</p>
+      <a href="mailto:hello@cocoex.xyz" class="footer-email">hello@cocoex.xyz →</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+function switchTab(method) {
+  document.querySelectorAll('.pill-opt').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.comet-panel').forEach(p => p.classList.remove('active'));
+  document.getElementById('tab-' + method).classList.add('active');
+  document.getElementById('panel-' + method).classList.add('active');
+  const slider = document.getElementById('pillSlider');
+  slider.classList.toggle('right', method === 'horizon');
+}
+</script>
+</body>
+</html>
